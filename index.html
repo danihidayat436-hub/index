@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Kecil untuk Khansa</title>
+    <style>
+        :root {
+            --bg-top: #f5e6d0;
+            --bg-bottom: #d3b38a;
+            --ink: #433126;
+            --ink-soft: #755749;
+            --paper: #fff6e8;
+            --paper-shadow: #ead6bb;
+            --paper-line: rgba(104, 77, 60, 0.12);
+            --envelope-main: #7a2436;
+            --envelope-dark: #561522;
+            --envelope-flap: #8c3446;
+            --seal: #48101a;
+            --accent: #8f6d4d;
+            --button: #704f38;
+            --button-hover: #583d2b;
+            --shadow: 0 22px 50px rgba(71, 43, 23, 0.18);
+            --radius-lg: 28px;
+            --radius-md: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(255, 255, 255, 0.35), transparent 35%),
+                radial-gradient(circle at right 20%, rgba(255, 239, 210, 0.35), transparent 20%),
+                linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+            overflow-x: hidden;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 22px 22px;
+            mix-blend-mode: soft-light;
+            opacity: 0.28;
+        }
+
+        body::after {
+            background: radial-gradient(circle, transparent 45%, rgba(70, 41, 23, 0.18) 100%);
+        }
+
+        .page {
+            width: min(1080px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 34px 0 56px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 26px;
+            align-items: center;
+            min-height: calc(100vh - 90px);
+        }
+
+        .intro {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(255, 247, 232, 0.78);
+            border: 1px solid rgba(110, 80, 55, 0.16);
+            box-shadow: 0 10px 30px rgba(96, 66, 41, 0.1);
+            font-size: 0.84rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        .intro h1 {
+            margin: 18px 0 14px;
+            font-family: "Book Antiqua", "Palatino Linotype", Garamond, serif;
+            font-size: clamp(2.4rem, 4vw, 4.8rem);
+            line-height: 0.95;
+            letter-spacing: 0.01em;
+        }
+
+        .intro p {
+            margin: 0 auto;
+            max-width: 58ch;
+            font-size: 1.02rem;
+            line-height: 1.8;
+            color: var(--ink-soft);
+        }
+
+        .desk {
+            position: relative;
+            display: grid;
+            place-items: center;
+            padding: 28px 0 12px;
+        }
+
+        .desk::before {
+            content: "";
+            position: absolute;
+            width: min(720px, 92vw);
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(117, 86, 56, 0.22), transparent 72%);
+            filter: blur(10px);
+            bottom: 0;
+            z-index: 0;
+        }
+
+        .envelope-button {
+            position: relative;
+            z-index: 1;
+            width: min(430px, 90vw);
+            aspect-ratio: 1.28;
+            border: 0;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            perspective: 1600px;
+        }
+
+        .envelope-shell {
+            display: block;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .envelope-shadow {
+            position: absolute;
+            inset: auto 9% 1%;
+            height: 18%;
+            border-radius: 50%;
+            background: rgba(91, 57, 31, 0.24);
+            filter: blur(22px);
+            transform: scaleX(0.95);
+            transition: transform 0.9s ease, opacity 0.9s ease;
+            z-index: 0;
+        }
+
+        .envelope-back,
+        .envelope-pocket,
+        .envelope-flap,
+        .letter-stack {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .envelope-back {
+            bottom: 7%;
+            width: 88%;
+            height: 63%;
+            border-radius: 18px 18px 28px 28px;
+            background:
+                linear-gradient(180deg, rgba(255, 236, 240, 0.16), transparent 24%),
+                linear-gradient(180deg, #8c3248 0%, #722033 54%, #5a1524 100%);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .envelope-back::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            height: 16%;
+            background: linear-gradient(180deg, rgba(255, 235, 240, 0.18), transparent);
+        }
+
+        .envelope-back::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 70%;
+            height: 18%;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, rgba(70, 16, 28, 0.55), transparent);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            opacity: 0.52;
+        }
+
+        .envelope-pocket {
+            bottom: 7%;
+            width: 88%;
+            height: 63%;
+            border-radius: 18px 18px 28px 28px;
+            overflow: hidden;
+            z-index: 3;
+        }
+
+        .envelope-pocket::before,
+        .envelope-pocket::after {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .envelope-pocket::before {
+            inset: 0 0 auto;
+            height: 14px;
+            background: linear-gradient(180deg, rgba(255, 235, 240, 0.16), transparent);
+            opacity: 0.65;
+        }
+
+        .envelope-pocket::after {
+            left: 50%;
+            bottom: 0;
+            width: 3px;
+            height: 56%;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, rgba(92, 28, 42, 0.18), rgba(68, 17, 29, 0.34));
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .pocket-left,
+        .pocket-right,
+        .pocket-bottom {
+            position: absolute;
+            inset: auto;
+            pointer-events: none;
+        }
+
+        .pocket-left,
+        .pocket-right {
+            bottom: 0;
+            width: 50.5%;
+            height: 100%;
+        }
+
+        .pocket-left {
+            left: 0;
+            background: linear-gradient(160deg, #8a3147, #651a2c);
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+
+        .pocket-right {
+            right: 0;
+            background: linear-gradient(200deg, #722032, #561522);
+            clip-path: polygon(100% 0, 0 50%, 100% 100%);
+        }
+
+        .pocket-bottom {
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 56%;
+            background: linear-gradient(180deg, rgba(184, 92, 112, 0.96), rgba(127, 38, 58, 0.98));
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 240, 242, 0.18),
+                0 -8px 14px rgba(72, 17, 30, 0.08);
+        }
+
+        .envelope-flap {
+            top: 30%;
+            width: 88%;
+            height: 32%;
+            transform: translateX(-50%) rotateX(0deg);
+            transform-origin: top center;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.2, 0.9, 0.2, 1);
+            z-index: 4;
+            backface-visibility: hidden;
+        }
+
+        .envelope-flap::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 20px 20px 12px 12px;
+            background:
+                linear-gradient(180deg, rgba(255, 236, 240, 0.18), transparent 26%),
+                linear-gradient(180deg, #aa5268, var(--envelope-flap));
+            clip-path: polygon(2% 0, 98% 0, 50% 100%);
+            box-shadow: 0 12px 24px rgba(72, 17, 30, 0.16);
+            backface-visibility: hidden;
+        }
+
+        .envelope-flap::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 8%;
+            width: 72%;
+            height: 62%;
+            transform: translateX(-50%);
+            clip-path: polygon(5% 0, 95% 0, 50% 100%);
+            background: linear-gradient(180deg, rgba(255, 233, 238, 0.22), rgba(82, 19, 32, 0.12));
+            opacity: 0.72;
+            pointer-events: none;
+        }
+
+        .seal {
+            position: absolute;
+            left: 50%;
+            bottom: 4%;
+            width: 64px;
+            height: 64px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 30% 30%, #9f4a5d, var(--seal) 72%);
+            color: #fff4ec;
+            font-family: "Book Antiqua", "Palatino Linotype", serif;
+            font-size: 1.05rem;
+            letter-spacing: 0.08em;
+            transform: translateX(-50%);
+            backface-visibility: hidden;
+            box-shadow:
+                inset 0 3px 8px rgba(255, 255, 255, 0.18),
+                0 10px 18px rgba(90, 47, 41, 0.25);
+        }
+
+        .letter-stack {
+            bottom: 18%;
+            width: 64%;
+            height: 46%;
+            transform: translateX(-50%) translateY(28px) scale(0.96);
+            transform-origin: center bottom;
+            transition:
+                transform 1.05s cubic-bezier(0.2, 0.9, 0.18, 1),
+                opacity 0.35s ease;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .letter-hover {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-1.2deg);
+            transform-origin: center bottom;
+            filter: drop-shadow(0 14px 14px rgba(87, 58, 33, 0.14));
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .letter-card {
+            position: absolute;
+            inset: auto 0 0;
+            height: 100%;
+            border-radius: 18px 18px 10px 10px;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.52), transparent 16%),
+                repeating-linear-gradient(
+                    180deg,
+                    transparent 0 25px,
+                    var(--paper-line) 25px 26px
+                ),
+                linear-gradient(180deg, #fffaf0, #f5e8d3);
+            border: 1px solid rgba(126, 93, 67, 0.2);
+            box-shadow: 0 14px 30px rgba(94, 65, 39, 0.12);
+        }
+
+        .letter-card:nth-child(1) {
+            transform: translateY(16px) rotate(-3.2deg);
+            opacity: 0.46;
+        }
+
+        .letter-card:nth-child(2) {
+            transform: translateY(8px) rotate(2.1deg);
+            opacity: 0.68;
+        }
+
+        .letter-card:nth-child(3) {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 14px 16px 16px;
+            transform: translateY(0) rotate(0.4deg);
+            color: var(--ink-soft);
+            text-align: left;
+        }
+
+        .mini-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .mini-preview {
+            display: block;
+            margin: 10px 0 0;
+            font-family: "Book Antiqua", "Palatino Linotype", Garamond, serif;
+            font-size: 0.9rem;
+            line-height: 1.35;
+            color: var(--ink);
+        }
+
+        .mini-foot {
+            display: block;
+            font-size: 0.72rem;
+            opacity: 0.66;
+        }
+
+        .desk-note {
+            margin-top: 20px;
+            padding: 12px 16px;
+            border-radius: 999px;
+            background: rgba(255, 248, 235, 0.76);
+            border: 1px solid rgba(112, 82, 58, 0.14);
+            font-size: 0.96rem;
+            color: var(--ink-soft);
+            box-shadow: 0 10px 20px rgba(98, 69, 46, 0.08);
+        }
+
+        .opened .envelope-flap {
+            transform: translateX(-50%) rotateX(180deg);
+        }
+
+        .opened .letter-stack {
+            transform: translateX(-50%) translateY(-68px) scale(1);
+            transition-delay: 0.28s;
+            opacity: 1;
+        }
+
+        .opened .letter-hover {
+            transform: rotate(0deg);
+        }
+
+        .opened .envelope-shadow {
+            transform: scaleX(1.08);
+            opacity: 0.75;
+        }
+
+        .reader {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transform: translateY(24px);
+            pointer-events: none;
+            transition: opacity 0.7s ease, transform 0.7s ease, max-height 0.7s ease;
+        }
+
+        .reader.visible {
+            opacity: 1;
+            max-height: 4000px;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .reader-shell {
+            position: relative;
+            margin-top: 22px;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            background: rgba(252, 244, 230, 0.78);
+            border: 1px solid rgba(117, 87, 65, 0.14);
+            box-shadow: 0 18px 40px rgba(91, 60, 33, 0.12);
+            backdrop-filter: blur(8px);
+        }
+
+        .reader-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .reader-top h2 {
+            margin: 0;
+            font-family: "Book Antiqua", "Palatino Linotype", Garamond, serif;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+        }
+
+        .reader-top p {
+            margin: 8px 0 0;
+            color: var(--ink-soft);
+            max-width: 48ch;
+            line-height: 1.7;
+        }
+
+        .counter {
+            flex-shrink: 0;
+            padding: 11px 14px;
+            border-radius: 999px;
+            background: rgba(255, 248, 235, 0.94);
+            border: 1px solid rgba(117, 87, 65, 0.16);
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+        }
+
+        .paper-view {
+            position: relative;
+            min-height: 520px;
+            height: var(--paper-height, 520px);
+            padding: 18px 8px 8px;
+            transition: height 0.45s ease;
+        }
+
+        .paper-shadow {
+            position: absolute;
+            left: 50%;
+            bottom: 34px;
+            width: min(620px, 84%);
+            height: 42px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: rgba(89, 57, 31, 0.15);
+            filter: blur(20px);
+        }
+
+        .paper-sheet {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: min(680px, 100%);
+            margin: 0 auto;
+            min-height: 520px;
+            padding: 34px 34px 28px;
+            border-radius: 20px 20px 14px 14px;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.56), transparent 14%),
+                repeating-linear-gradient(
+                    180deg,
+                    transparent 0 32px,
+                    rgba(133, 102, 78, 0.1) 32px 33px
+                ),
+                linear-gradient(180deg, #fffdf9, var(--paper));
+            border: 1px solid rgba(126, 93, 67, 0.18);
+            box-shadow:
+                0 20px 32px rgba(91, 60, 33, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transform-origin: center top;
+            opacity: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transition:
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.45s ease;
+        }
+
+        .paper-sheet::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            height: 26px;
+            border-radius: 20px 20px 0 0;
+            background: linear-gradient(180deg, rgba(226, 212, 190, 0.85), transparent);
+            opacity: 0.42;
+        }
+
+        .paper-sheet::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 56px;
+            bottom: 0;
+            width: 1px;
+            background: rgba(190, 112, 98, 0.22);
+        }
+
+        .paper-sheet[data-state="back"] {
+            transform: translateY(18px) scale(0.98) rotate(-1.6deg);
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        .paper-sheet[data-state="mid"] {
+            transform: translateY(10px) scale(0.99) rotate(1deg);
+            opacity: 0.72;
+            z-index: 2;
+        }
+
+        .paper-sheet[data-state="front"] {
+            transform: translateY(0) scale(1) rotate(0deg);
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 3;
+        }
+
+        .paper-sheet[data-state="gone"] {
+            transform: translateY(-26px) scale(0.97) rotate(-3deg);
+            opacity: 0;
+            z-index: 0;
+        }
+
+        .sheet-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 248, 235, 0.92);
+            border: 1px solid rgba(117, 87, 65, 0.16);
+            color: var(--ink-soft);
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .paper-sheet h3 {
+            margin: 20px 0 16px;
+            font-family: "Book Antiqua", "Palatino Linotype", Garamond, serif;
+            font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+            line-height: 1.08;
+            max-width: 16ch;
+        }
+
+        .paper-sheet p {
+            position: relative;
+            margin: 0 0 18px;
+            padding-left: 40px;
+            line-height: 1.95;
+            font-size: 1rem;
+            color: var(--ink);
+        }
+
+        .paper-sheet p::before {
+            content: "";
+            position: absolute;
+            left: 14px;
+            top: 12px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(159, 81, 68, 0.18);
+        }
+
+        .paper-sign {
+            margin-top: 26px;
+            padding-left: 40px;
+            font-family: "Book Antiqua", "Palatino Linotype", Garamond, serif;
+            font-size: 1.08rem;
+            color: var(--ink-soft);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .hint {
+            color: var(--ink-soft);
+            font-size: 0.97rem;
+            line-height: 1.7;
+            max-width: 46ch;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            appearance: none;
+            border: 0;
+            border-radius: 999px;
+            padding: 13px 20px;
+            font: inherit;
+            cursor: pointer;
+            transition:
+                transform 0.18s ease,
+                background 0.18s ease,
+                color 0.18s ease,
+                opacity 0.18s ease;
+        }
+
+        .btn:focus-visible,
+        .envelope-button:focus-visible {
+            outline: 3px solid rgba(108, 78, 52, 0.28);
+            outline-offset: 4px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 248, 235, 0.95);
+            border: 1px solid rgba(117, 87, 65, 0.16);
+            color: var(--ink-soft);
+        }
+
+        .btn-primary {
+            background: var(--button);
+            color: #fff8f0;
+            box-shadow: 0 12px 24px rgba(84, 58, 38, 0.18);
+        }
+
+        .btn-primary:hover {
+            background: var(--button-hover);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            text-align: center;
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 760px) {
+            .page {
+                width: min(100% - 20px, 720px);
+                padding-top: 22px;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-bottom: 18px;
+            }
+
+            .intro h1 {
+                line-height: 1.02;
+            }
+
+            .reader-shell {
+                padding: 22px 16px 18px;
+            }
+
+            .reader-top,
+            .controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .paper-view {
+                min-height: 620px;
+                height: var(--paper-height, 620px);
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .paper-sheet {
+                min-height: 620px;
+                padding: 28px 18px 24px;
+            }
+
+            .paper-sheet::after {
+                left: 34px;
+            }
+
+            .paper-sheet p,
+            .paper-sign {
+                padding-left: 24px;
+            }
+
+            .paper-sheet p::before {
+                left: 4px;
+            }
+
+            .buttons {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition-duration: 0.01ms !important;
+                transition-delay: 0ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero" aria-labelledby="title">
+            <div class="intro">
+                <div class="eyebrow">surat kecil setelah hari yang capek</div>
+                <h1 id="title">Amplop ini khusus buat Khansa.</h1>
+                <p>
+                    Isinya bukan tagihan, bukan revisi dadakan, dan syukurnya bukan notulen rapat.
+                    Cuma dua lembar kecil yang pelan-pelan kebuka: satu buat narik napas habis
+                    kerja, dan satu lagi buat nemenin saat kamu baru pulang.
+                </p>
+            </div>
+
+            <div class="desk">
+                <button class="envelope-button" id="envelopeButton" type="button" aria-expanded="false" aria-controls="reader">
+                    <span class="envelope-shell" id="envelopeShell">
+                        <span class="envelope-shadow"></span>
+                        <span class="envelope-back"></span>
+                        <span class="letter-stack" aria-hidden="true">
+                            <span class="letter-hover">
+                                <span class="letter-card"></span>
+                                <span class="letter-card"></span>
+                                <span class="letter-card">
+                                    <span class="mini-head">
+                                        <span>untuk khansa</span>
+                                        <span>rahasia kecil</span>
+                                    </span>
+                                    <span class="mini-preview">
+                                        "Begitu amplopnya kebuka, ada dua lembar kecil untuk kamu."
+                                    </span>
+                                    <span class="mini-foot">Klik amplopnya buat ambil surat.</span>
+                                </span>
+                            </span>
+                        </span>
+                        <span class="envelope-flap">
+                            <span class="seal">K</span>
+                        </span>
+                        <span class="envelope-pocket">
+                            <span class="pocket-left"></span>
+                            <span class="pocket-right"></span>
+                            <span class="pocket-bottom"></span>
+                        </span>
+                    </span>
+                </button>
+                <div class="desk-note" id="deskNote">Hope you like it.</div>
+            </div>
+        </section>
+
+        <section class="reader" id="reader" aria-live="polite">
+            <div class="reader-shell">
+                <div class="reader-top">
+                    <div>
+                        <h2>Lembar Pertama</h2>
+                        <p id="readerIntro">
+                            Kamu istirahatin tubuh kamu, sama baca pelan-pelan ya wkwkwkwk.
+                        </p>
+                    </div>
+                    <div class="counter" id="counter">Lembar 1 dari 2</div>
+                </div>
+
+                <div class="paper-view">
+                    <div class="paper-shadow"></div>
+
+                    <article class="paper-sheet" data-state="front">
+                        <div class="sheet-tag">Lembar pertama</div>
+                        <h3>Kota kecil yang hidup lagi setelah jam kerja</h3>
+                        <p>
+                            Konon ada kota bernama Sorepulang, tempat lampu-lampu jalan baru menyala kalau ada
+                            orang yang berhasil bertahan melewati hari yang ribet. Setiap pekerja yang sampai di
+                            rumah dengan pundak pegal akan melihat satu bintang turun sebentar ke halte, lalu
+                            berbisik, "Selamat, kamu berhasil sampai di ujung hari."
+                        </p>
+                        <p>
+                            Di kota itu, rasa lelah bukan musuh. Ia dianggap bukti bahwa seseorang barusan
+                            berjuang. Maka tiap malam, jalanan Sorepulang dipenuhi angin hangat yang konon dibuat
+                            khusus untuk menurunkan beban dari kepala ke bumi, supaya besok orang-orang bisa bangun
+                            lagi dengan hati yang enggak sesesak tadi sore.
+                        </p>
+                        <p>
+                            Kalau kamu capek habis kerja, bayangin aja malam ini kota itu lewat sebentar
+                            di depan jendela hehehe.
+                        </p>
+                    </article>
+
+                    <article class="paper-sheet" data-state="mid">
+                        <div class="sheet-tag">Lembar kedua</div>
+                        <h3>Semangat Khansaaa!!</h3>
+                        <p>
+                            Kalau besok masih banyak banget masalah, enggak apa-apa. Kamu enggak harus selalu kelihatan kuat,
+                            lucu, siap, atau baik-baik saja sepanjang waktu. Kadang cukup bilang, "Hari ini cukup
+                            berat," lalu duduk, minum, dan kasih dirimu jeda.
+                        </p>
+                        <p>
+                            Aku cuma mau ninggalin satu pengingat kecil: kamu enggak sendirian ngelewatin hari
+                            yang bikin capek. Ada teman yang mungkin enggak selalu bisa ngilangin penatmu, tapi
+                            tetap pengen jadi tempat singgah sebentar, walau cuma lewat surat aneh bertema amplop
+                            jadul seperti ini.
+                        </p>
+                        <p>
+                            Jadi malam ini, tarik napas pelan. Simpan yang bikin senyum. Sisanya boleh ditaruh dulu.
+                            Besok urusan besok. Malam ini, kamu ditemani.
+                        </p>
+                        <div class="paper-sign">Dari orang yang pengen Khansa pulang dengan hati lebih enteng.</div>
+                    </article>
+                </div>
+
+                <div class="controls">
+                    <div class="hint" id="hint">
+                        Lembar pertama ini muncul duluan. Tarik napas pelan, lalu lanjut kalau mau baca yang terakhir.
+                    </div>
+                    <div class="buttons">
+                        <button class="btn btn-secondary" id="prevButton" type="button" disabled>Lembar sebelumnya</button>
+                        <button class="btn btn-primary" id="nextButton" type="button">Buka lembar terakhir</button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="footer-note">
+                Kalau mau, amplop ini bisa dibuka lagi kapan pun untuk mengulang dua surat ini dari awal.
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const envelopeButton = document.getElementById("envelopeButton");
+        const envelopeShell = document.getElementById("envelopeShell");
+        const deskNote = document.getElementById("deskNote");
+        const reader = document.getElementById("reader");
+        const readerIntro = document.getElementById("readerIntro");
+        const counter = document.getElementById("counter");
+        const hint = document.getElementById("hint");
+        const paperView = document.querySelector(".paper-view");
+        const prevButton = document.getElementById("prevButton");
+        const nextButton = document.getElementById("nextButton");
+        const sheets = Array.from(document.querySelectorAll(".paper-sheet"));
+
+        const sheetHints = [
+            "Emang iya ya ketoprak rahasia itu, ketoprak yang nggak dikasih tahu.",
+            "Ini lembar terakhirnya. Semoga kamu sukaa yaaaaaaaa saaaa."
+        ];
+
+        const introTexts = [
+            "Kamu pasti lagi cape abis kerja ya? Jangan lupa istirahat sama semoga amplop ini bisa buat kamu senyum yaa.",
+            "Surat penutup buat nemenin kamu cape nih wkwkwkwk."
+        ];
+
+        let isOpened = false;
+        let currentSheet = 0;
+
+        function syncPaperHeight() {
+            const activeSheet = sheets[currentSheet];
+
+            if (!activeSheet || !paperView) {
+                return;
+            }
+
+            const baseHeight = window.innerWidth <= 760 ? 620 : 520;
+            const sheetHeight = activeSheet.scrollHeight;
+            const nextHeight = Math.max(baseHeight, Math.ceil(sheetHeight + 18));
+
+            paperView.style.setProperty("--paper-height", nextHeight + "px");
+        }
+
+        function syncSheets() {
+            sheets.forEach((sheet, index) => {
+                let state = "gone";
+
+                if (index === currentSheet) {
+                    state = "front";
+                } else if (index === currentSheet + 1) {
+                    state = "mid";
+                } else if (index > currentSheet + 1) {
+                    state = "back";
+                }
+
+                sheet.dataset.state = state;
+            });
+
+            counter.textContent = "Lembar " + (currentSheet + 1) + " dari " + sheets.length;
+            readerIntro.textContent = introTexts[currentSheet];
+            hint.textContent = sheetHints[currentSheet];
+            prevButton.disabled = currentSheet === 0;
+
+            if (currentSheet === 0) {
+                nextButton.textContent = "Buka lembar terakhir";
+            } else if (currentSheet === sheets.length - 1) {
+                nextButton.textContent = "Baca lagi dari awal";
+            } else {
+                nextButton.textContent = "Ambil lembar berikutnya";
+            }
+
+            window.requestAnimationFrame(syncPaperHeight);
+        }
+
+        function openEnvelope() {
+            if (!isOpened) {
+                isOpened = true;
+                envelopeShell.classList.add("opened");
+                envelopeButton.setAttribute("aria-expanded", "true");
+                deskNote.textContent = "Amplopnya kebuka. Suratnya lagi keluar pelan-pelan, tinggal kamu buka dan baca.";
+
+                window.setTimeout(() => {
+                    reader.classList.add("visible");
+                    syncSheets();
+                    reader.scrollIntoView({ behavior: "smooth", block: "start" });
+                }, 900);
+
+                return;
+            }
+
+            reader.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        envelopeButton.addEventListener("click", openEnvelope);
+
+        nextButton.addEventListener("click", () => {
+            if (currentSheet === sheets.length - 1) {
+                currentSheet = 0;
+            } else {
+                currentSheet += 1;
+            }
+
+            syncSheets();
+        });
+
+        prevButton.addEventListener("click", () => {
+            if (currentSheet > 0) {
+                currentSheet -= 1;
+                syncSheets();
+            }
+        });
+
+        window.addEventListener("resize", syncPaperHeight);
+        window.addEventListener("load", syncPaperHeight);
+
+        syncSheets();
+    </script>
+</body>
+</html>
